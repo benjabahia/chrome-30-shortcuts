@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome 30 Shortcuts",
+  "version": "1.0",
+  "description": "Página inicial com até 30 atalhos e menu de apps.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "favicon"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
