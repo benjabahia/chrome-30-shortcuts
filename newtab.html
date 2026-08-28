@@ -127,7 +127,9 @@
 
   <dialog id="add-modal" class="modal">
     <form id="add-form" class="modal-form">
-      <h3>Adicionar atalho</h3>
+      <h3 id="modal-title">Adicionar atalho</h3>
+      <input type="hidden" id="edit-index" value="-1">
+      
       <label for="shortcut-name">Nome</label>
       <input type="text" id="shortcut-name" required placeholder="Ex: YouTube">
       <label for="shortcut-url">URL</label>
@@ -138,6 +140,9 @@
       </div>
     </form>
   </dialog>
+
+  <!-- Container da Notificação Toast -->
+  <div id="toast" class="toast hidden"></div>
 
   <script src="newtab.js"></script>
 </body>
