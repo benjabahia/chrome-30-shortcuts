@@ -11,34 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let draggedIndex = null;
 
-  // Mapeamento de Ícones Específicos
-  const customIcons = {
-    'whatsapp.com': 'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg',
-    'notebooklm.google.com': 'https://www.gstatic.com/images/branding/product/2x/notebooklm_512dp.png'
-  };
-
-  const initialShortcuts = [
-    { name: 'OneDrive (tem 1...', url: 'https://onedrive.live.com' },
-    { name: 'gemini', url: 'https://gemini.google.com' },
-    { name: 'dikastis', url: 'https://dikastis.com.br' },
-    { name: 'diffchecker', url: 'https://www.diffchecker.com' },
-    { name: 'gpt', url: 'https://chatgpt.com' },
-    { name: 'GitHub', url: 'https://github.com' },
-    { name: 'classroom', url: 'https://classroom.google.com' },
-    { name: 'discord', url: 'https://discord.com' },
-    { name: 'wpp', url: 'https://web.whatsapp.com' },
-    { name: 'gemini notebook', url: 'https://notebooklm.google.com' },
-    { name: 'arraya', url: 'https://arraya.com.br' },
-    { name: 'ytb', url: 'https://www.youtube.com' },
-    { name: 'docs', url: 'https://docs.google.com/document' },
-    { name: 'apresentações', url: 'https://docs.google.com/presentation' },
-    { name: 'planilhas', url: 'https://docs.google.com/spreadsheets' },
-    { name: 'telegram', url: 'https://web.telegram.org' },
-    { name: 'sigaa', url: 'https://sigaa.ufpe.br' },
-    { name: 'livro py', url: 'https://nilo.pro.br/introducao-programacao-com-python' },
-    { name: 'pdf do nilo ney', url: 'https://nilo.pro.br' },
-    { name: 'drive', url: 'https://drive.google.com' }
-  ];
+  const initialShortcuts = [];
 
   function getShortcuts() {
     const saved = localStorage.getItem('custom_shortcuts_v2');
@@ -55,20 +28,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getIconUrl(url) {
-    let hostname = '';
     try {
-      hostname = new URL(url).hostname;
+      const hostname = new URL(url).hostname;
+      return `https://www.google.com/s2/favicons?domain=${hostname}&sz=128`;
     } catch (e) {
       return '';
     }
-
-    for (const domain in customIcons) {
-      if (hostname.includes(domain)) {
-        return customIcons[domain];
-      }
-    }
-
-    return `https://www.google.com/s2/favicons?domain=${hostname}&sz=64`;
   }
 
   function renderShortcuts() {
@@ -89,24 +54,36 @@ document.addEventListener('DOMContentLoaded', () => {
       const iconUrl = getIconUrl(item.url);
       const initial = item.name.charAt(0).toUpperCase();
 
-      // Força a exibição sem ícone (letra inicial) para SIGAA e Nilo
-      const forceFallback = item.url.includes('sigaa.ufpe.br') || item.url.includes('nilo.pro.br');
-
       card.innerHTML = `
         <button class="btn-remove" data-index="${index}" title="Remover">&times;</button>
         <a href="${item.url}" class="shortcut-link">
           <div class="icon-wrapper">
-            ${forceFallback 
-              ? `<span class="fallback-icon" style="font-weight: 500; font-size: 20px;">${initial}</span>`
-              : `<img src="${iconUrl}" alt="${item.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                 <span class="fallback-icon" style="display:none; font-weight: 500; font-size: 20px;">${initial}</span>`
-            }
+            <img src="${iconUrl}" alt="${item.name}" class="shortcut-img">
+            <span class="fallback-icon" style="display:none; font-weight: 500; font-size: 20px;">${initial}</span>
           </div>
           <span class="shortcut-title">${item.name}</span>
         </a>
       `;
 
       grid.appendChild(card);
+
+      // Validação Universal
+      const img = card.querySelector('.shortcut-img');
+      const fallback = card.querySelector('.fallback-icon');
+
+      const switchToFallback = () => {
+        img.style.display = 'none';
+        fallback.style.display = 'flex';
+      };
+
+      img.onerror = switchToFallback;
+
+      // Se o Google retornar o globo cinza genérico (16px) ou falhar, alterna para a letra inicial
+      img.onload = () => {
+        if (img.naturalWidth <= 16) {
+          switchToFallback();
+        }
+      };
     });
 
     // Botão Adicionar
