@@ -85,13 +85,13 @@ const memo = new Map();
 
 // Serviço de favicons do próprio Google (o mesmo que a Nova guia do Chrome usa).
 // Só recebe o domínio do atalho, e só quando "Buscar ícones online" está ligado.
-function remoteEndpoint(href) {
+function remoteEndpoint(href, host = new URL(href).hostname) {
   const u = new URL('https://t2.gstatic.com/faviconV2');
   u.searchParams.set('client', 'SOCIAL');
   u.searchParams.set('type', 'FAVICON');
   u.searchParams.set('fallback_opts', 'TYPE,SIZE,URL');
   u.searchParams.set('size', '64');
-  u.searchParams.set('url', 'http://' + new URL(href).hostname); // o serviço só indexa assim
+  u.searchParams.set('url', 'http://' + host); // o serviço só indexa assim
   return u.href;
 }
 
@@ -124,10 +124,14 @@ export function resolveIcon(href, { forceRemote = false } = {}) {
           }
         }
         if (remote) {
-          const src = remoteEndpoint(href); // 404 quando o site não tem ícone → cai no globo
-          // Site desconhecido: o serviço devolve 404 com um globo de 16px no corpo.
-          const img = await loadImage(src);
-          if (img && img.naturalWidth > 16) return { src, tone: 'mid' };
+          // Tenta o host exato e depois os domínios pais (web.whatsapp.com -> whatsapp.com):
+          // o serviço só conhece alguns subdomínios. 404 traz um globo de 16px no corpo.
+          const labels = new URL(href).hostname.split('.');
+          for (let i = 0; i <= labels.length - 2; i++) {
+            const src = remoteEndpoint(href, labels.slice(i).join('.'));
+            const img = await loadImage(src);
+            if (img && img.naturalWidth > 16) return { src, tone: 'mid' };
+          }
         }
         return null;
       })(),
