@@ -5,6 +5,7 @@ import {
   loadState,
   saveShortcuts,
   saveTheme,
+  saveBg,
   saveIconCache,
   saveRemoteIcons,
   sanitizeList,
@@ -45,7 +46,7 @@ const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const tilesEl = $('tiles');
 
-const state = { shortcuts: [], theme: 'system', iconCache: {}, remoteIcons: true };
+const state = { shortcuts: [], theme: 'system', bg: 'gray', iconCache: {}, remoteIcons: true };
 let editingIndex = null; // null = adicionando
 let lastRemoved = null;
 
@@ -55,6 +56,11 @@ function applyTheme(theme) {
   if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
   else delete root.dataset.theme;
   for (const radio of document.querySelectorAll('input[name="theme"]')) radio.checked = radio.value === theme;
+}
+
+function applyBg(bg) {
+  root.dataset.bg = bg;
+  for (const radio of document.querySelectorAll('input[name="bg"]')) radio.checked = radio.value === bg;
 }
 
 /* ---------- Ícones ---------- */
@@ -346,6 +352,7 @@ for (const dlg of document.querySelectorAll('dialog')) {
 const settings = $('settings-dialog');
 $('customize-button').addEventListener('click', () => {
   applyTheme(state.theme);
+  applyBg(state.bg);
   $('remote-icons').checked = state.remoteIcons;
   settings.showModal();
 });
@@ -356,6 +363,12 @@ settings.addEventListener('change', (e) => {
     setRemoteIcons(state.remoteIcons);
     saveRemoteIcons(state.remoteIcons);
     render();
+    return;
+  }
+  if (e.target.name === 'bg') {
+    state.bg = e.target.value;
+    applyBg(state.bg);
+    saveBg(state.bg);
     return;
   }
   if (e.target.name !== 'theme') return;
@@ -472,6 +485,36 @@ $('search-form').addEventListener('submit', (e) => {
   }
 });
 
+/* ---------- Pesquisa por voz ---------- */
+
+const micButton = $('mic-button');
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+micButton.addEventListener('click', () => {
+  if (!Recognition) {
+    toast('Pesquisa por voz indisponível neste navegador');
+    return;
+  }
+  const rec = new Recognition();
+  rec.lang = navigator.language || 'pt-BR';
+  rec.interimResults = true;
+  micButton.classList.add('is-listening');
+  let finalText = '';
+  rec.onresult = (ev) => {
+    const text = [...ev.results].map((r) => r[0].transcript).join('');
+    $('search-input').value = text;
+    if (ev.results[ev.results.length - 1].isFinal) finalText = text;
+  };
+  rec.onerror = (ev) => {
+    micButton.classList.remove('is-listening');
+    toast(ev.error === 'not-allowed' ? 'Permita o microfone para pesquisar por voz' : 'Não foi possível ouvir');
+  };
+  rec.onend = () => {
+    micButton.classList.remove('is-listening');
+    if (finalText) $('search-form').requestSubmit();
+  };
+  rec.start();
+});
+
 /* ---------- Toast ---------- */
 
 let toastTimer = null;
@@ -516,6 +559,8 @@ const loaded = await loadState();
 Object.assign(state, loaded);
 setRemoteIcons(state.remoteIcons);
 applyTheme(state.theme);
+applyBg(state.bg);
 localStorage.setItem('ntp.theme', state.theme);
+localStorage.setItem('ntp.bg', state.bg);
 localStorage.setItem('ntp.count', String(state.shortcuts.length));
 render();

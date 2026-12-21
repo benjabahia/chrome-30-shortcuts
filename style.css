@@ -1,31 +1,37 @@
 /* =========================================================
-   Chrome 30 Shortcuts: visual da Nova guia do Chrome.
-   Tema: segue o sistema; data-theme="light|dark" força um.
-   Cores com light-dark() (Chrome 123+), sem duplicar tokens.
+   Chrome 30 Shortcuts: réplica da Nova guia do Chrome.
+   Medidas copiadas da própria chrome://new-tab-page (DOM real):
+   todas as posições são FIXAS em px, como no Chrome.
+   Temas: claro, escuro (segue o sistema) e fundo cinza/padrão.
    ========================================================= */
 
 :root {
   color-scheme: light dark;
 
   --bg: light-dark(#ffffff, #202124);
-  --text: light-dark(#1f1f1f, #e3e3e3);
-  --text-muted: light-dark(#474747, #c4c7c5);
-  --icon: light-dark(#5f6368, #c4c7c5);
-  --hover: light-dark(rgb(31 31 31 / 0.08), rgb(227 227 227 / 0.08));
-  --focus: light-dark(#0b57d0, #a8c7fa);
+  --text: light-dark(#202124, #e8eaed);
+  --text-muted: light-dark(#5f6368, #bdc1c6);
+  --placeholder: light-dark(#9a9ea3, #9aa0a6);
+  --link: light-dark(#1f1f1f, #e8eaed);
+  --icon: light-dark(#5f6368, #bdc1c6);
+  --hover: light-dark(rgb(60 64 67 / 0.08), rgb(232 234 237 / 0.1));
+  --focus: light-dark(#0b57d0, #8ab4f8);
   --accent: light-dark(#0b57d0, #a8c7fa);
   --on-accent: light-dark(#ffffff, #062e6f);
   --danger: light-dark(#b3261e, #f2b8b5);
 
-  --disc: light-dark(#f1f3f4, #35363a);
-  --disc-for-dark-icon: light-dark(#f1f3f4, #e8eaed);
+  --disc: light-dark(#edf2fa, #35363a);
+  --disc-plus: light-dark(#041e49, #e8eaed);
+  --disc-for-dark-icon: light-dark(#edf2fa, #e8eaed);
   --disc-for-light-icon: light-dark(#80868b, #35363a);
+  --chip-bg: light-dark(#edf2fa, #35363a);
+  --pill-bg: light-dark(#d3e3fd, #3c4043);
+  --pill-text: light-dark(#041e49, #e8eaed);
+  --ai-pill-bg: light-dark(#f0f4f9, #3c4043);
+  --logo-mono: light-dark(#9194a3, #ffffff);
 
   --search-bg: light-dark(#ffffff, #303134);
-  --search-border: light-dark(#dfe1e5, transparent);
-  --search-hover-bg: light-dark(#ffffff, #3c3d41);
-  /* light-dark() só aceita cores, então só a cor da sombra varia. */
-  --search-shadow-color: light-dark(rgb(32 33 36 / 0.28), rgb(0 0 0 / 0.4));
+  --search-shadow: light-dark(rgb(60 64 67 / 0.16), rgb(0 0 0 / 0.5));
 
   --surface: light-dark(#ffffff, #2d2e31);
   --outline: light-dark(#c4c7c5, #5f6368);
@@ -35,14 +41,28 @@
   --toast-text: light-dark(#f2f2f2, #1f1f1f);
   --toast-action: light-dark(#a8c7fa, #0b57d0);
 
-  --tile-w: 140px;
+  --tile-w: 112px;
   --tile-h: 112px;
   --cols: 5;
   --rows: 1;
 
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 14px;
+  font-family: "Segoe UI", Tahoma, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
   line-height: 1.4;
+}
+
+/* Fundo cinza (tema cinza do Chrome): só no modo claro. */
+:root[data-bg="gray"] {
+  --bg: light-dark(#d9dadf, #202124);
+  --disc: light-dark(#c1c3cb, #35363a);
+  --disc-plus: light-dark(#3c4043, #e8eaed);
+  --disc-for-dark-icon: light-dark(#eceef1, #e8eaed);
+  --disc-for-light-icon: light-dark(#6b6e78, #35363a);
+  --chip-bg: light-dark(#c1c3cb, #35363a);
+  --pill-bg: light-dark(#c1c3cb, #3c4043);
+  --pill-text: light-dark(#3c4043, #e8eaed);
+  --ai-pill-bg: light-dark(#f1f3f4, #3c4043);
+  --hover: light-dark(rgb(60 64 67 / 0.1), rgb(232 234 237 / 0.1));
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -61,8 +81,6 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  display: flex;
-  flex-direction: column;
 }
 
 :focus-visible {
@@ -70,22 +88,25 @@ body {
   outline-offset: 2px;
 }
 
-/* ---------- Barra superior ---------- */
+/* ---------- Barra superior (Gmail, Imagens, apps) ---------- */
 
 .top-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 69px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 4px;
-  height: 56px;
-  padding: 0 12px;
+  padding-right: 16px;
 }
 
 .top-link {
-  color: var(--text);
+  color: var(--link);
   font-size: 13px;
   text-decoration: none;
-  padding: 6px 8px;
+  padding: 7px 7px;
   border-radius: 4px;
 }
 .top-link:hover { text-decoration: underline; }
@@ -93,6 +114,7 @@ body {
 .icon-button {
   width: 40px;
   height: 40px;
+  margin-left: 9px;
   border: 0;
   border-radius: 50%;
   background: transparent;
@@ -103,6 +125,9 @@ body {
 .icon-button:hover,
 .icon-button[aria-expanded="true"] { background: var(--hover); }
 .icon-button svg { width: 24px; height: 24px; }
+
+/* Reserva o lugar da foto do perfil do Chrome (não acessível a extensões). */
+.avatar-slot { width: 32px; height: 32px; margin-left: 14px; flex: none; }
 
 .apps { position: relative; }
 
@@ -151,46 +176,67 @@ body {
 /* ---------- Conteúdo central ---------- */
 
 .main {
-  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(24px, 14vh, 150px) 16px 96px;
+  width: 100%;
+  padding: 145px 16px 96px;
 }
 
 .logo {
-  height: 92px;
-  margin-bottom: 30px;
-  line-height: 0;
+  position: relative;
+  width: 272px;
+  height: 120px; /* logo + respiro até a caixa de busca (que fica a 265px do topo) */
+  margin: 0;
 }
-.logo-img { width: 272px; height: 92px; max-width: 80vw; object-fit: contain; }
-.logo-for-dark { display: none; }
-:root[data-theme="dark"] .logo-for-light { display: none; }
-:root[data-theme="dark"] .logo-for-dark { display: inline; }
+.logo-color,
+.logo-mono {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 274.5px;
+  height: 84.7px; /* proporção medida no logo da Nova guia */
+}
+.logo-mono {
+  background: var(--logo-mono);
+  -webkit-mask: url("assets/google-logo.svg") no-repeat center / 100% 100%;
+  mask: url("assets/google-logo.svg") no-repeat center / 100% 100%;
+  display: none;
+}
+:root[data-bg="gray"] .logo-color { display: none; }
+:root[data-bg="gray"] .logo-mono { display: block; }
+/* No escuro o Chrome usa o logo branco, qualquer que seja o fundo. */
+:root[data-theme="dark"] .logo-color { display: none; }
+:root[data-theme="dark"] .logo-mono { display: block; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .logo-for-light { display: none; }
-  :root:not([data-theme="light"]) .logo-for-dark { display: inline; }
+  :root:not([data-theme="light"]) .logo-color { display: none; }
+  :root:not([data-theme="light"]) .logo-mono { display: block; }
 }
 
 .search {
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: min(720px, 100%);
+  width: min(746px, 100%);
   height: 56px;
-  padding: 0 20px;
-  margin-bottom: 32px;
-  border: 1px solid var(--search-border);
+  padding: 0 11px 0 0;
   border-radius: 28px;
   background: var(--search-bg);
+  box-shadow: 0 2px 6px 0 var(--search-shadow);
 }
-.search:hover,
-.search:focus-within {
-  background: var(--search-hover-bg);
-  border-color: transparent;
-  box-shadow: 0 1px 6px var(--search-shadow-color);
+.search:focus-within { box-shadow: 0 2px 8px 1px var(--search-shadow); }
+
+.search-lead {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  margin-right: -5px;
+  color: var(--text);
+  border-radius: 50%;
 }
-.search-icon { width: 20px; height: 20px; flex: none; color: var(--icon); }
+.search-lead svg { width: 24px; height: 24px; }
+
 .search-input {
   flex: 1;
   min-width: 0;
@@ -200,8 +246,64 @@ body {
   background: transparent;
   font-size: 16px;
 }
-.search-input::placeholder { color: var(--text-muted); }
-.search-input::-webkit-search-cancel-button { display: none; }
+.search-input::placeholder { color: var(--placeholder); }
+
+.search-icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+}
+.search-icon-btn:hover { background: var(--hover); }
+.search-icon-btn svg { width: 21px; height: 21px; }
+.search-icon-btn.is-listening { color: #d93025; }
+
+.ai-mode {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  height: 36px;
+  margin-left: 10px;
+  padding: 0 9px 0 11px;
+  border-radius: 18px;
+  background: var(--ai-pill-bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.ai-mode:hover { filter: brightness(0.97); }
+.ai-mode svg { width: 16px; height: 16px; }
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: min(746px, 100%);
+  margin-top: 16px;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--chip-bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.chip:hover { filter: brightness(0.97); }
+.chip svg { width: 18px; height: 18px; flex: none; }
 
 /* ---------- Grade de atalhos ---------- */
 
@@ -212,6 +314,7 @@ body {
   align-content: flex-start;
   width: calc(var(--cols) * var(--tile-w));
   max-width: 100%;
+  margin-top: 41px;
   /* Altura reservada antes dos dados chegarem: evita layout shift. */
   min-height: calc(var(--rows) * var(--tile-h));
 }
@@ -220,7 +323,7 @@ body {
   position: relative;
   width: var(--tile-w);
   height: var(--tile-h);
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 .tile-link {
@@ -229,9 +332,9 @@ body {
   align-items: center;
   width: 100%;
   height: 100%;
-  padding-top: 10px;
+  padding-top: 16px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 4px;
   background: transparent;
   color: var(--text);
   text-decoration: none;
@@ -244,25 +347,25 @@ body {
   display: grid;
   place-items: center;
   flex: none;
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: var(--disc);
   color: var(--icon);
 }
 .tile-icon img,
-.tile-icon svg { width: 28px; height: 28px; object-fit: contain; }
+.tile-icon svg { width: 24px; height: 24px; object-fit: contain; }
+.tile-add .tile-icon { color: var(--disc-plus); }
 /* Contraste: ícone escuro no tema escuro (e claro no tema claro) ganha disco legível. */
 .tile .tile-icon[data-tone="dark"] { background: var(--disc-for-dark-icon); }
 .tile .tile-icon[data-tone="light"] { background: var(--disc-for-light-icon); }
 
 .tile-title {
-  max-width: 120px;
-  margin-top: 10px;
-  padding: 0 4px;
+  max-width: 100px;
+  margin-top: 16px;
   overflow: hidden;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: 16px;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -270,14 +373,14 @@ body {
 
 .tile-menu {
   position: absolute;
-  top: 2px;
-  right: 14px;
+  top: 4px;
+  right: 6px;
   width: 28px;
   height: 28px;
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--icon);
+  color: #80868b;
   display: grid;
   place-items: center;
   opacity: 0;
@@ -286,6 +389,7 @@ body {
 .tile:hover .tile-menu,
 .tile:focus-within .tile-menu { opacity: 1; }
 .tile-menu:hover { background: var(--hover); }
+.tile-menu:focus-visible { outline-offset: 0; }
 
 .tile[draggable="true"] { cursor: default; }
 .tile.is-dragging { opacity: 0.4; }
@@ -299,24 +403,25 @@ body {
 .customize-button {
   position: fixed;
   right: 16px;
-  bottom: 16px;
+  bottom: 10px;
   display: flex;
   align-items: center;
   gap: 8px;
   height: 32px;
-  padding: 0 12px 0 10px;
+  padding: 0 16px;
   border: 0;
   border-radius: 16px;
-  background: var(--hover);
-  color: var(--text-muted);
+  background: var(--pill-bg);
+  color: var(--pill-text);
   font-size: 13px;
-  font-weight: 500;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.16), 0 1px 2px rgb(0 0 0 / 0.23);
 }
 .customize-button svg { width: 16px; height: 16px; }
-.customize-button:hover { background: var(--hover); }
+.customize-button:hover { filter: brightness(0.97); }
 @media (max-width: 640px) {
   .customize-button span { display: none; }
   .customize-button { padding: 0 8px; }
+  .chips { grid-template-columns: 1fr; }
 }
 
 /* ---------- Diálogos ---------- */

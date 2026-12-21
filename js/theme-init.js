@@ -6,6 +6,7 @@
   try {
     var theme = localStorage.getItem('ntp.theme');
     if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+    root.dataset.bg = localStorage.getItem('ntp.bg') === 'plain' ? 'plain' : 'gray';
     var count = parseInt(localStorage.getItem('ntp.count'), 10);
     if (count >= 0) {
       // Mesma regra de app.js (gridShape): até 10 por linha.

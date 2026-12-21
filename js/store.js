@@ -57,7 +57,7 @@ export function sanitizeList(list) {
 }
 
 export async function loadState() {
-  const data = await area.get(['shortcuts', 'theme', 'iconCache', 'remoteIcons']);
+  const data = await area.get(['shortcuts', 'theme', 'bg', 'iconCache', 'remoteIcons']);
   let { shortcuts, theme, iconCache } = data;
 
   if (!Array.isArray(shortcuts)) {
@@ -79,6 +79,7 @@ export async function loadState() {
   return {
     shortcuts: sanitizeList(shortcuts),
     theme: ['light', 'dark', 'system'].includes(theme) ? theme : 'system',
+    bg: data.bg === 'plain' ? 'plain' : 'gray',
     remoteIcons: data.remoteIcons !== false,
     iconCache: iconCache && typeof iconCache === 'object' ? iconCache : {},
   };
@@ -92,6 +93,11 @@ export function saveShortcuts(shortcuts) {
 export function saveTheme(theme) {
   localStorage.setItem(MIRROR_THEME, theme);
   return area.set({ theme });
+}
+
+export function saveBg(bg) {
+  localStorage.setItem('ntp.bg', bg);
+  return area.set({ bg });
 }
 
 export function saveRemoteIcons(remoteIcons) {

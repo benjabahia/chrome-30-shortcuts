@@ -22,28 +22,48 @@
         <ul id="apps-list" class="apps-list"></ul>
       </nav>
     </div>
+    <span class="avatar-slot" aria-hidden="true"></span>
   </header>
 
   <main class="main">
     <h1 class="logo">
-      <img class="logo-img logo-for-light" src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
-           width="272" height="92" alt="Google">
-      <img class="logo-img logo-for-dark" src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_light_color_272x92dp.png"
-           width="272" height="92" alt="Google">
+      <img class="logo-color" src="assets/google-logo.svg" alt="Google">
+      <span class="logo-mono" role="img" aria-label="Google"></span>
     </h1>
 
     <form id="search-form" class="search" action="https://www.google.com/search" method="GET" role="search">
-      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z"/></svg>
-      <input id="search-input" class="search-input" name="q" type="search" autocomplete="off" autofocus
-             placeholder="Pesquisar no Google ou digitar um URL" aria-label="Pesquisar no Google ou digitar um URL">
+      <a class="search-lead" href="https://www.google.com/search?udm=50" aria-label="Nova conversa no Modo IA" title="Modo IA">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z"/></svg>
+      </a>
+      <input id="search-input" class="search-input" name="q" type="text" autocomplete="off" autofocus
+             placeholder="Pergunte ao Google" aria-label="Pergunte ao Google ou digite um URL">
+      <button id="mic-button" class="search-icon-btn" type="button" aria-label="Pesquisar por voz" title="Pesquisar por voz">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3Zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7Z"/></svg>
+      </button>
+      <a class="search-icon-btn" href="https://lens.google.com/" aria-label="Pesquisar com o Google Lens" title="Pesquisar com o Google Lens">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      </a>
+      <a class="ai-mode" href="https://www.google.com/search?udm=50">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z" transform="translate(-2 2) scale(.9)"/><path fill="currentColor" d="M18 2l.9 2.1L21 5l-2.1.9L18 8l-.9-2.1L15 5l2.1-.9z"/></svg>
+        <span>Modo IA</span>
+      </a>
     </form>
+
+    <div class="chips">
+      <a class="chip" href="https://www.google.com/search?udm=50">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V5h14v14Zm-5.04-6.71-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71Z"/></svg><span>Create images</span></a>
+      <a class="chip" href="https://www.google.com/search?udm=50">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5Z"/></svg><span>Ask about files</span></a>
+      <a class="chip" href="https://www.google.com/search?udm=50">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1Zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7Zm2.85 11.1-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1Z"/></svg><span>Brainstorm</span></a>
+    </div>
 
     <ul id="tiles" class="tiles" aria-label="Atalhos"></ul>
   </main>
 
   <button id="customize-button" class="customize-button" type="button" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25ZM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/></svg>
-    <span>Personalizar</span>
+    <span>Personalizar o Chrome</span>
   </button>
 
   <dialog id="shortcut-dialog" class="dialog" aria-labelledby="shortcut-dialog-title">
@@ -77,6 +97,13 @@
           <label><input type="radio" name="theme" value="system"><span>Sistema</span></label>
           <label><input type="radio" name="theme" value="light"><span>Claro</span></label>
           <label><input type="radio" name="theme" value="dark"><span>Escuro</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Fundo</legend>
+        <div class="segmented">
+          <label><input type="radio" name="bg" value="gray"><span>Cinza</span></label>
+          <label><input type="radio" name="bg" value="plain"><span>Padrão</span></label>
         </div>
       </fieldset>
       <fieldset class="field">
