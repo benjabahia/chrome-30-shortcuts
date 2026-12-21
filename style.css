@@ -29,6 +29,11 @@
   --pill-text: light-dark(#041e49, #e8eaed);
   --ai-pill-bg: light-dark(#f0f4f9, #3c4043);
   --logo-mono: light-dark(#9194a3, #ffffff);
+  --promo-bg: light-dark(#e9eaf4, #303134);
+  --promo-text: light-dark(#1a1b20, #e8eaed);
+  --promo-muted: light-dark(#45474c, #bdc1c6);
+  --promo-icon-bg: light-dark(#d7e2ff, #3c4043);
+  --promo-icon: light-dark(#001a40, #a8c7fa);
 
   --search-bg: light-dark(#ffffff, #303134);
   --search-shadow: light-dark(rgb(60 64 67 / 0.16), rgb(0 0 0 / 0.5));
@@ -55,13 +60,13 @@
 :root[data-bg="gray"] {
   --bg: light-dark(#d9dadf, #202124);
   --disc: light-dark(#c1c3cb, #35363a);
-  --disc-plus: light-dark(#3c4043, #e8eaed);
+  --disc-plus: light-dark(#202124, #e8eaed);
   --disc-for-dark-icon: light-dark(#eceef1, #e8eaed);
   --disc-for-light-icon: light-dark(#6b6e78, #35363a);
   --chip-bg: light-dark(#c1c3cb, #35363a);
   --pill-bg: light-dark(#c1c3cb, #3c4043);
   --pill-text: light-dark(#3c4043, #e8eaed);
-  --ai-pill-bg: light-dark(#f1f3f4, #3c4043);
+  --ai-pill-bg: light-dark(#f3f5f6, #3c4043);
   --hover: light-dark(rgb(60 64 67 / 0.1), rgb(232 234 237 / 0.1));
 }
 
@@ -218,7 +223,7 @@ body {
   align-items: center;
   width: min(746px, 100%);
   height: 56px;
-  padding: 0 11px 0 0;
+  padding: 0 9px 0 0;
   border-radius: 28px;
   background: var(--search-bg);
   box-shadow: 0 2px 6px 0 var(--search-shadow);
@@ -226,12 +231,12 @@ body {
 .search:focus-within { box-shadow: 0 2px 8px 1px var(--search-shadow); }
 
 .search-lead {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
   flex: none;
-  width: 56px;
+  width: 52px;
   height: 56px;
-  margin-right: -5px;
+  padding-left: 16px;
   color: var(--text);
   border-radius: 50%;
 }
@@ -252,8 +257,9 @@ body {
   display: grid;
   place-items: center;
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  margin-left: 4px;
   border: 0;
   border-radius: 50%;
   background: transparent;
@@ -268,10 +274,11 @@ body {
   display: flex;
   align-items: center;
   flex: none;
-  gap: 6px;
+  gap: 4px;
+  width: 94px;
   height: 36px;
-  margin-left: 10px;
-  padding: 0 9px 0 11px;
+  margin-left: 12px;
+  padding: 0 0 0 8px;
   border-radius: 18px;
   background: var(--ai-pill-bg);
   color: var(--text);
@@ -280,21 +287,21 @@ body {
   text-decoration: none;
 }
 .ai-mode:hover { filter: brightness(0.97); }
-.ai-mode svg { width: 16px; height: 16px; }
+.ai-mode svg { width: 18px; height: 18px; }
 
 .chips {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
-  width: min(746px, 100%);
+  width: min(748px, 100%);
   margin-top: 16px;
 }
 .chip {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   height: 56px;
-  padding: 0 16px;
+  padding: 0 14px;
   border-radius: 16px;
   background: var(--chip-bg);
   color: var(--text);
@@ -303,7 +310,7 @@ body {
   text-decoration: none;
 }
 .chip:hover { filter: brightness(0.97); }
-.chip svg { width: 18px; height: 18px; flex: none; }
+.chip svg { width: 18px; height: 18px; flex: none; margin: 0 1px; }
 
 /* ---------- Grade de atalhos ---------- */
 
@@ -314,7 +321,7 @@ body {
   align-content: flex-start;
   width: calc(var(--cols) * var(--tile-w));
   max-width: 100%;
-  margin-top: 41px;
+  margin-top: 42px;
   /* Altura reservada antes dos dados chegarem: evita layout shift. */
   min-height: calc(var(--rows) * var(--tile-h));
 }
@@ -374,7 +381,7 @@ body {
 .tile-menu {
   position: absolute;
   top: 4px;
-  right: 6px;
+  right: 2px;
   width: 28px;
   height: 28px;
   border: 0;
@@ -398,12 +405,65 @@ body {
   box-shadow: inset 0 0 0 2px var(--accent);
 }
 
+/* ---------- Cartão "Adicione extensões" (dispensável, como no Chrome) ---------- */
+
+.promo {
+  position: relative;
+  width: min(558px, 100%);
+  height: 72px;
+  margin-top: 40px;
+  border-radius: 12px;
+  background: var(--promo-bg);
+  color: var(--promo-text);
+}
+:root[data-promo="off"] .promo { display: none; }
+.promo-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 0 16px;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.promo-main:hover { background: var(--hover); }
+.promo-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--promo-icon-bg);
+  color: var(--promo-icon);
+}
+.promo-icon svg { width: 24px; height: 24px; }
+.promo-text { flex: none; width: 382px; font-size: 14px; line-height: 20px; }
+.promo-chevron { width: 24px; height: 24px; flex: none; margin-left: 0; color: var(--promo-muted); }
+.promo-dismiss {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--promo-muted);
+  display: grid;
+  place-items: center;
+}
+.promo-dismiss:hover { background: var(--hover); }
+.promo-dismiss svg { width: 24px; height: 24px; }
+
 /* ---------- Botão Personalizar ---------- */
 
 .customize-button {
   position: fixed;
   right: 16px;
-  bottom: 10px;
+  bottom: 16px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -419,6 +479,7 @@ body {
 .customize-button svg { width: 16px; height: 16px; }
 .customize-button:hover { filter: brightness(0.97); }
 @media (max-width: 640px) {
+  .promo { display: none; }
   .customize-button span { display: none; }
   .customize-button { padding: 0 8px; }
   .chips { grid-template-columns: 1fr; }

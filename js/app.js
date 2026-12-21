@@ -485,6 +485,13 @@ $('search-form').addEventListener('submit', (e) => {
   }
 });
 
+/* ---------- Cartão de extensões ---------- */
+
+$('promo-dismiss').addEventListener('click', () => {
+  root.dataset.promo = 'off';
+  localStorage.setItem('ntp.promo', 'off');
+});
+
 /* ---------- Pesquisa por voz ---------- */
 
 const micButton = $('mic-button');
