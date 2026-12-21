@@ -22,8 +22,6 @@
 
   --disc: light-dark(#edf2fa, #35363a);
   --disc-plus: light-dark(#041e49, #e8eaed);
-  --disc-for-dark-icon: light-dark(#edf2fa, #e8eaed);
-  --disc-for-light-icon: light-dark(#80868b, #35363a);
   --chip-bg: light-dark(#edf2fa, #35363a);
   --pill-bg: light-dark(#d3e3fd, #3c4043);
   --pill-text: light-dark(#041e49, #e8eaed);
@@ -61,8 +59,6 @@
   --bg: light-dark(#d9dadf, #202124);
   --disc: light-dark(#c1c3cb, #35363a);
   --disc-plus: light-dark(#202124, #e8eaed);
-  --disc-for-dark-icon: light-dark(#eceef1, #e8eaed);
-  --disc-for-light-icon: light-dark(#6b6e78, #35363a);
   --chip-bg: light-dark(#c1c3cb, #35363a);
   --pill-bg: light-dark(#c1c3cb, #3c4043);
   --pill-text: light-dark(#3c4043, #e8eaed);
@@ -363,9 +359,6 @@ body {
 .tile-icon img,
 .tile-icon svg { width: 24px; height: 24px; object-fit: contain; }
 .tile-add .tile-icon { color: var(--disc-plus); }
-/* Contraste: ícone escuro no tema escuro (e claro no tema claro) ganha disco legível. */
-.tile .tile-icon[data-tone="dark"] { background: var(--disc-for-dark-icon); }
-.tile .tile-icon[data-tone="light"] { background: var(--disc-for-light-icon); }
 
 .tile-title {
   max-width: 100px;
