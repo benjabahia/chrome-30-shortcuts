@@ -2,148 +2,103 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Nova guia</title>
+  <script src="js/theme-init.js"></script>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <header class="top-nav">
-  <button id="theme-toggle" class="theme-toggle-btn" title="Alternar tema">
-    <!-- Ícone inserido via JS -->
-  </button>
-  <a href="https://mail.google.com" class="nav-link">Gmail</a>
-    <a href="https://www.google.com.br/imghp" class="nav-link">Imagens</a>
-    <button id="btn-apps" class="apps-icon-btn" title="Aplicativos do Google">
-      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6,8A2,2 0 0,0 8,6A2,2 0 0,0 6,4A2,2 0 0,0 4,6A2,2 0 0,0 6,8M12,8A2,2 0 0,0 14,6A2,2 0 0,0 12,4A2,2 0 0,0 10,6A2,2 0 0,0 12,4A2,2 0 0,0 10,6A2,2 0 0,0 12,8M18,8A2,2 0 0,0 20,6A2,2 0 0,0 18,4A2,2 0 0,0 16,6A2,2 0 0,0 18,8M6,14A2,2 0 0,0 8,12A2,2 0 0,0 6,10A2,2 0 0,0 4,12A2,2 0 0,0 6,14M12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14M18,14A2,2 0 0,0 20,12A2,2 0 0,0 18,10A2,2 0 0,0 16,12A2,2 0 0,0 18,14M6,20A2,2 0 0,0 8,18A2,2 0 0,0 6,16A2,2 0 0,0 4,18A2,2 0 0,0 6,20M12,20A2,2 0 0,0 14,18A2,2 0 0,0 12,16A2,2 0 0,0 10,18A2,2 0 0,0 12,20M18,20A2,2 0 0,0 20,18A2,2 0 0,0 18,16A2,2 0 0,0 16,18A2,2 0 0,0 18,20Z"/></svg>
-    </button>
+  <header class="top-bar">
+    <a class="top-link" href="https://mail.google.com/">Gmail</a>
+    <a class="top-link" href="https://www.google.com/imghp">Imagens</a>
+    <div class="apps">
+      <button id="apps-button" class="icon-button" type="button" aria-label="Apps do Google"
+              aria-haspopup="true" aria-expanded="false" aria-controls="apps-panel" title="Apps do Google">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+      </button>
+      <nav id="apps-panel" class="apps-panel" aria-label="Apps do Google" hidden>
+        <ul id="apps-list" class="apps-list"></ul>
+      </nav>
+    </div>
   </header>
 
-  <!-- PAINEL COM ÍCONES VETORIAIS SEGUROS -->
-  <div id="apps-popup" class="apps-popup hidden">
-    <a href="https://myaccount.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#4285F4" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
-      <span>Conta</span>
-    </a>
-    <a href="https://www.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#4285F4" d="M21.35 11.1H12v3.8h5.35c-.23 1.25-.94 2.31-2 3.03v2.52h3.24c1.89-1.74 2.98-4.3 2.98-7.35 0-.71-.06-1.4-.22-2z"/><path fill="#34A853" d="M12 21c2.7 0 4.97-.89 6.63-2.42l-3.24-2.52c-.9.6-2.05.96-3.39.96-2.6 0-4.81-1.76-5.6-4.12H3.06v2.6C4.7 18.23 8.08 21 12 21z"/><path fill="#FBBC05" d="M6.4 12.92c-.2-.6-.31-1.24-.31-1.92s.11-1.32.31-1.92V6.48H3.06C2.39 7.82 2 9.36 2 11s.39 3.18 1.06 4.52l3.34-2.6z"/><path fill="#EA4335" d="M12 5.38c1.47 0 2.79.5 3.83 1.5l2.87-2.87C16.96 2.32 14.7 1.4 12 1.4 8.08 1.4 4.7 4.17 3.06 7.48l3.34 2.6c.79-2.36 3-4.12 5.6-4.12z"/></svg>
-      <span>Pesquisa</span>
-    </a>
-    <a href="https://maps.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-      <span>Maps</span>
-    </a>
-    <a href="https://www.youtube.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#FF0000" d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
-      <span>YouTube</span>
-    </a>
-    <a href="https://play.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#EA4335" d="M4 3.5v17l12-8.5z"/><path fill="#4285F4" d="M4 3.5l11.5 11.5L4 20.5z"/><path fill="#FBBC05" d="M15.5 15L19 12.5 15.5 10z"/><path fill="#34A853" d="M15.5 9L4 3.5l11.5 11.5z"/></svg>
-      <span>Play</span>
-    </a>
-    <a href="https://news.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#4285F4" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-9 12H5v-2h6v2zm0-4H5v-2h6v2zm0-4H5V6h6v2zm8 8h-6V6h6v10z"/></svg>
-      <span>Notícias</span>
-    </a>
-    <a href="https://mail.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#EA4335" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      <span>Gmail</span>
-    </a>
-    <a href="https://meet.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#00832F" d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
-      <span>Meet</span>
-    </a>
-    <a href="https://chat.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#00832F" d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-      <span>Chat</span>
-    </a>
-    <a href="https://drive.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#FFBA00" d="M7.71 3.5L1.15 15l3.43 6 6.56-11.5z"/><path fill="#0066DA" d="M16.29 3.5H7.71l6.56 11.5h8.58z"/><path fill="#00AC47" d="M1.15 15l3.43 6h15.14l-3.43-6z"/></svg>
-      <span>Drive</span>
-    </a>
-    <a href="https://gemini.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#8E75FF" d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>
-      <span>Gemini</span>
-    </a>
-    <a href="https://calendar.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#4285F4" d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/><text x="12" y="18" font-size="8" font-weight="bold" text-anchor="middle" fill="#4285F4">31</text></svg>
-      <span>Agenda</span>
-    </a>
-    <a href="https://photos.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#EA4335" d="M12 2c2.76 0 5 2.24 5 5v5h-5c-2.76 0-5-2.24-5-5s2.24-5 5-5z"/><path fill="#4285F4" d="M22 12c0 2.76-2.24 5-5 5h-5v-5c0-2.76 2.24-5 5-5s5 2.24 5 5z"/><path fill="#FBBC05" d="M2 12c0-2.76 2.24-5 5-5h5v5c0 2.76-2.24 5-5 5s-5-2.24-5-5z"/><path fill="#34A853" d="M12 22c-2.76 0-5-2.24-5-5v-5h5c2.76 0 5 2.24 5 5s-2.24 5-5 5z"/></svg>
-      <span>Fotos</span>
-    </a>
-    <a href="https://translate.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#4285F4" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
-      <span>Tradutor</span>
-    </a>
-    <a href="https://docs.google.com/spreadsheets" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#0F9D58" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 7h10v2H7zm0 4h10v2H7zm0 4h7v2H7z"/></svg>
-      <span>Planilhas</span>
-    </a>
-    <a href="https://docs.google.com/document" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#4285F4" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-      <span>Documentos</span>
-    </a>
-    <a href="https://docs.google.com/presentation" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#F4B400" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H5V5h14v12zm-2-2H7V7h10v8z"/></svg>
-      <span>Apresentações</span>
-    </a>
-    <a href="https://keep.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#F4B400" d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
-      <span>Keep</span>
-    </a>
-    <a href="https://contacts.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#4285F4" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-      <span>Contatos</span>
-    </a>
-    <a href="https://docs.google.com/forms" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#7248B9" d="M15 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V9l-6-6zm2 14H7v-2h10v2zm0-4H7v-2h10v2zm-3-5V4.5L17.5 8H14z"/></svg>
-      <span>Formulários</span>
-    </a>
-    <a href="https://analytics.google.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#F4B400" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-5h2v5zm4 0h-2V7h2v10zm4 0h-2v-3h2v3z"/></svg>
-      <span>Analytics</span>
-    </a>
-    <a href="https://www.blogger.com" class="app-item">
-      <svg viewBox="0 0 24 24" class="app-svg"><path fill="#FC6300" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM8 8h3c.55 0 1 .45 1 1s-.45 1-1 1H8V8zm5 8H8v-2h5c.55 0 1 .45 1 1s-.45 1-1 1z"/></svg>
-      <span>Blogger</span>
-    </a>
-  </div>
+  <main class="main">
+    <h1 class="logo">
+      <img class="logo-img logo-for-light" src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
+           width="272" height="92" alt="Google">
+      <img class="logo-img logo-for-dark" src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_light_color_272x92dp.png"
+           width="272" height="92" alt="Google">
+    </h1>
 
-  <main class="container">
-    <div class="logo-container">
-      <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" alt="Google" class="logo-img">
-    </div>
-    <form action="https://www.google.com/search" method="GET" class="search-form">
-      <div class="search-bar">
-        <svg class="search-icon" viewBox="0 0 24 24">
-          <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-        </svg>
-        <input type="text" name="q" class="search-input" placeholder="Pesquisar no Google ou digitar um URL" autofocus autocomplete="off">
-      </div>
+    <form id="search-form" class="search" action="https://www.google.com/search" method="GET" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z"/></svg>
+      <input id="search-input" class="search-input" name="q" type="search" autocomplete="off" autofocus
+             placeholder="Pesquisar no Google ou digitar um URL" aria-label="Pesquisar no Google ou digitar um URL">
     </form>
-    <section id="shortcuts-grid" class="shortcuts-grid"></section>
+
+    <ul id="tiles" class="tiles" aria-label="Atalhos"></ul>
   </main>
 
-  <dialog id="add-modal" class="modal">
-    <form id="add-form" class="modal-form">
-      <h3 id="modal-title">Adicionar atalho</h3>
-      <input type="hidden" id="edit-index" value="-1">
-      
-      <label for="shortcut-name">Nome</label>
-      <input type="text" id="shortcut-name" required placeholder="Ex: YouTube">
-      <label for="shortcut-url">URL</label>
-      <input type="url" id="shortcut-url" required placeholder="https://www.youtube.com">
-      <div class="modal-buttons">
-        <button type="button" id="btn-cancel" class="btn btn-secondary">Cancelar</button>
-        <button type="submit" class="btn btn-primary">Concluir</button>
+  <button id="customize-button" class="customize-button" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25ZM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/></svg>
+    <span>Personalizar</span>
+  </button>
+
+  <dialog id="shortcut-dialog" class="dialog" aria-labelledby="shortcut-dialog-title">
+    <form id="shortcut-form" class="dialog-form" novalidate>
+      <h2 id="shortcut-dialog-title" class="dialog-title">Adicionar atalho</h2>
+      <div class="field">
+        <label for="shortcut-title">Nome</label>
+        <input id="shortcut-title" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="shortcut-url">URL</label>
+        <input id="shortcut-url" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+               aria-describedby="shortcut-error" required>
+        <p id="shortcut-error" class="field-error" aria-live="polite"></p>
+      </div>
+      <div class="dialog-actions">
+        <button id="shortcut-remove" class="button button-text button-danger" type="button" hidden>Remover</button>
+        <span class="spacer"></span>
+        <button class="button button-outline" type="button" data-close>Cancelar</button>
+        <button id="shortcut-submit" class="button button-filled" type="submit">Concluído</button>
       </div>
     </form>
   </dialog>
 
-  <!-- Container da Notificação Toast -->
-  <div id="toast" class="toast hidden"></div>
+  <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-dialog-title">
+    <form class="dialog-form" method="dialog">
+      <h2 id="settings-dialog-title" class="dialog-title">Personalizar</h2>
+      <fieldset class="field">
+        <legend>Tema</legend>
+        <div class="segmented">
+          <label><input type="radio" name="theme" value="system"><span>Sistema</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Claro</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Escuro</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Atalhos</legend>
+        <div class="settings-row">
+          <button id="export-button" class="button button-outline" type="button">Exportar…</button>
+          <button id="import-button" class="button button-outline" type="button">Importar…</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+        <label class="check"><input id="remote-icons" type="checkbox"> Buscar ícones online (envia só o domínio ao Google, como o Chrome faz)</label>
+        <p class="hint">Arraste um atalho para reordenar. Pelo teclado: foque um atalho e use Alt + Shift + ← / →.</p>
+      </fieldset>
+      <div class="dialog-actions">
+        <span class="spacer"></span>
+        <button class="button button-filled" type="submit">Concluído</button>
+      </div>
+    </form>
+  </dialog>
 
-  <script src="newtab.js"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message"></span>
+    <button id="toast-action" class="toast-action" type="button" hidden></button>
+  </div>
 </body>
 </html>
