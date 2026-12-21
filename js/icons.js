@@ -95,6 +95,47 @@ function remoteEndpoint(href, host = new URL(href).hostname) {
   return u.href;
 }
 
+// Favicons remotos às vezes vêm com fundo branco opaco (ex.: WhatsApp), o que
+// vira um quadrado branco sobre o disco cinza. Se os 4 cantos são brancos,
+// apaga o branco ligado às bordas (flood fill) e deixa o fundo transparente.
+function stripWhiteBackground(canvas) {
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const img = ctx.getImageData(0, 0, PX, PX);
+  const d = img.data;
+  const white = (i) => d[i + 3] > 200 && d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235;
+  const at = (x, y) => (y * PX + x) * 4;
+  const m = PX - 1;
+  if (![[0, 0], [m, 0], [0, m], [m, m]].every(([x, y]) => white(at(x, y)))) return;
+  const stack = [[0, 0], [m, 0], [0, m], [m, m]];
+  const seen = new Uint8Array(PX * PX);
+  while (stack.length) {
+    const [x, y] = stack.pop();
+    if (x < 0 || y < 0 || x > m || y > m || seen[y * PX + x]) continue;
+    seen[y * PX + x] = 1;
+    const i = at(x, y);
+    if (!white(i)) continue;
+    d[i + 3] = 0;
+    stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+async function fetchRemote(src) {
+  try {
+    const res = await fetch(src);
+    if (!res.ok) return null; // 404: serviço não conhece o site
+    const bmp = await createImageBitmap(await res.blob());
+    if (bmp.width <= 16) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = PX;
+    canvas.getContext('2d').drawImage(bmp, 0, 0, PX, PX);
+    stripWhiteBackground(canvas);
+    return canvas.toDataURL('image/png');
+  } catch {
+    return undefined; // sem permissão/rede: usa a URL direta
+  }
+}
+
 let remoteEnabled = true;
 export function setRemoteIcons(on) {
   if (remoteEnabled !== on) memo.clear();
@@ -129,6 +170,9 @@ export function resolveIcon(href, { forceRemote = false } = {}) {
           const labels = new URL(href).hostname.split('.');
           for (let i = 0; i <= labels.length - 2; i++) {
             const src = remoteEndpoint(href, labels.slice(i).join('.'));
+            const data = await fetchRemote(src);
+            if (data) return { src: data, tone: 'mid' };
+            if (data === null) continue;
             const img = await loadImage(src);
             if (img && img.naturalWidth > 16) return { src, tone: 'mid' };
           }

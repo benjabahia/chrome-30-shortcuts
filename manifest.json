@@ -8,6 +8,7 @@
     "newtab": "newtab.html"
   },
   "permissions": ["storage", "favicon"],
+  "host_permissions": ["https://t2.gstatic.com/*"],
   "icons": {
     "16": "icon16.png",
     "48": "icon48.png",
